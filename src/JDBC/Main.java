@@ -9,7 +9,10 @@ public class Main {
         String username = "root";
         String password = "Ketan@1317";
 
-        String query = "Select * from dept;";
+        String retrieveQuery = "Select * from dept;"; // st.executeQuery()
+//        String insertQuery  = "insert into dept values(69,'Computer Science','Rajpura');"; // st.executeUpdate()
+//        String deleteQuery  = "delete from dept where id = 69;";
+        String updateQuery  = "update dept set city = 'Longowal' where city = 'Delhi';";
 
         // Loading Drivers
         try{
@@ -26,17 +29,18 @@ public class Main {
             System.out.println(connection);
             // PERFORM DB OPERATIONS
             Statement st = connection.createStatement();
-            ResultSet rs = st.executeQuery(query);
-            System.out.println(rs);
+//            ResultSet rs = st.executeQuery(retrieveQuery);
+            int rowsAffected = st.executeUpdate(updateQuery);
+            System.out.println(rowsAffected + " Rows got affected");
 
-            while(rs.next()){
-                int id = rs.getInt("id");
-                String city = rs.getString("city");
-                String deptName = rs.getString("name");
-                System.out.println(id + " : " + deptName + " -> " + city);
-            }
+//            while(rs.next()){
+//                int id = rs.getInt("id");
+//                String city = rs.getString("city");
+//                String deptName = rs.getString("name");
+//                System.out.println(id + " : " + deptName + " -> " + city);
+//            }
 
-            rs.close();
+//            rs.close();
             st.close();
             connection.close();
             System.out.println("Connection Closed Successfully");
